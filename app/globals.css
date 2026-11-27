@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-display: "Plus Jakarta Sans";
+    --font-sans: "IBM Plex Sans";
+    --font-mono: "IBM Plex Mono";
+    --font-armenian: "Noto Sans Armenian";
+    --font-arabic: "Noto Sans Arabic";
+    --font-devanagari: "Noto Sans Devanagari";
+    --font-sc: "Noto Sans SC";
+    --font-jp: "Noto Sans JP";
+    --font-kr: "Noto Sans KR";
+
+    /* XELVIRO Brand Palette — Light Architectural Theme */
+    --brand-navy: #07182c;
+    --brand-blue: #2166f5;
+    --brand-orange: #ff941f;
+    --bg-canvas: #f5f6f8;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #eaf0f8;
+    --border-hairline: #dce3ee;
+    --border-strong: #b8c6dc;
+    --text-primary: #07182c;
+    --text-secondary: #31465e;
+    --text-muted: #536880;
+    --accent-primary: #2166f5;
+    --accent-primary-hover: #1752d1;
+    --accent-secondary: #ff941f;
+    --accent-secondary-ink: #b85800;
+
+    /* Theme-aware Code Editor / Syntax Surface — Light */
+    --code-bg: #f8fafc;
+    --code-border: #dce3ee;
+    --code-text: #0f172a;
+    --code-key: #1d4ed8;
+    --code-string: #047857;
+    --code-number: #b45309;
+    --code-boolean: #7c3aed;
+    --code-keyword: #c2410c;
+    --code-tag: #1d4ed8;
+    --code-comment: #64748b;
+    --code-punct: #475569;
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* XELVIRO Brand Palette — Midnight Navy Dark Theme */
+    --bg-canvas: #07182c;
+    --bg-surface: #0d233d;
+    --bg-surface-muted: #132e4f;
+    --border-hairline: #1d3b61;
+    --border-strong: #2c517f;
+    --text-primary: #f5f6f8;
+    --text-secondary: #c6d5e8;
+    --text-muted: #8fa7c4;
+    --accent-primary: #2166f5;
+    --accent-primary-hover: #3b7bff;
+    --accent-secondary: #ff941f;
+    --accent-secondary-ink: #ff941f;
+
+    /* Theme-aware Code Editor / Syntax Surface — Dark */
+    --code-bg: #081a2f;
+    --code-border: #1d3b61;
+    --code-text: #e2e8f0;
+    --code-key: #60a5fa;
+    --code-string: #34d399;
+    --code-number: #fbbf24;
+    --code-boolean: #c084fc;
+    --code-keyword: #ff941f;
+    --code-tag: #60a5fa;
+    --code-comment: #94a3b8;
+    --code-punct: #94a3b8;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), var(--font-armenian), var(--font-arabic), var(--font-devanagari), var(--font-sc), var(--font-jp), var(--font-kr), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display), var(--font-armenian), var(--font-arabic), var(--font-devanagari), var(--font-sc), var(--font-jp), var(--font-kr), system-ui, sans-serif;
+  }
+
+  [lang="ar"],
+  [dir="rtl"] {
+    font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+  }
+
+  [lang="hi"] {
+    font-family: var(--font-devanagari), var(--font-sans), system-ui, sans-serif;
+  }
+
+  [lang="zh-CN"] {
+    font-family: var(--font-sc), var(--font-sans), system-ui, sans-serif;
+  }
+
+  [lang="ja"] {
+    font-family: var(--font-jp), var(--font-sans), system-ui, sans-serif;
+  }
+
+  [lang="ko"] {
+    font-family: var(--font-kr), var(--font-sans), system-ui, sans-serif;
+  }
+
+  [lang="hy"] {
+    font-family: var(--font-armenian), var(--font-sans), system-ui, sans-serif;
+  }
+
+  code, pre, kbd, samp, .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+
+  /* Keep technical code, JSON, URLs, and numeric payloads readable LTR inside RTL documents */
+  [dir="rtl"] code,
+  [dir="rtl"] pre,
+  [dir="rtl"] kbd,
+  [dir="rtl"] samp,
+  [dir="rtl"] .font-mono,
+  [dir="rtl"] input[type="email"],
+  [dir="rtl"] input[type="url"],
+  [dir="rtl"] input[type="color"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* Accessible keyboard focus rings */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.xelviro-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(33, 102, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 102, 245, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .xelviro-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(33, 102, 245, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(33, 102, 245, 0.11) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

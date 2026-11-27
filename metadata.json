@@ -1,0 +1,8 @@
+{
+  "name": "Xelviro",
+  "description": "Digital Instrument Laboratory: 35 browser-local utility instruments and server-side AI productivity modules in English, Russian, and Armenian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

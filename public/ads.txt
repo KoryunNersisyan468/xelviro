@@ -1,0 +1,9 @@
+# Xelviro — Authorized Digital Sellers (ads.txt) Template
+#
+# Replace pub-0000000000000000 with your verified 16-digit Google AdSense Publisher ID
+# (obtained from AdSense -> Account -> Account information), OR set
+# NEXT_PUBLIC_ADSENSE_PUBLISHER_ID="ca-pub-XXXXXXXXXXXXXXXX" and run:
+#   node scripts/sync-ads-txt.mjs
+#
+# Official format for Google AdSense:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
